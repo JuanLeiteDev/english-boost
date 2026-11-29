@@ -9,3 +9,4 @@ Uma linha por sessão, escrita pelo `daily-study-planner` (modo "fechar sessão"
 | 2026-11-26 | 47 | P1-01 | 100% | VOA Let's Learn English 1, lesson 1 + 3 min shadowing | speaking | 8 |  |
 | 2026-11-26 | 1 | P1-01 | 100% | VOA Let's Learn English 1, lesson 1 + 3 min shadowing | speaking | 8 |  |
 | 2026-11-27 | 105 | P1-02 | 100% | VOA lesson 2 + shadowing | writing | 8 |  |
+| 2026-11-28 | 60 | P1-03 | 100% | ESL Lab Easy: one audio about daily routine | speaking | 8 |  |

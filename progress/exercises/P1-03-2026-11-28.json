@@ -1,0 +1,124 @@
+{
+ "id": "P1-03",
+ "date": "2026-11-28",
+ "pct": 100,
+ "score": 23,
+ "total": 23,
+ "items": [
+  {
+   "n": "1",
+   "answer": "I don't speak Dutch.",
+   "ok": true
+  },
+  {
+   "n": "2",
+   "answer": "The bus doesn't stop here.",
+   "ok": true
+  },
+  {
+   "n": "3",
+   "answer": "We don't have class on Wednesday.",
+   "ok": true
+  },
+  {
+   "n": "4",
+   "answer": "My flatmate doesn't clean the kitchen.",
+   "ok": true
+  },
+  {
+   "n": "5",
+   "answer": "The Wi-Fi doesn't work in my room.",
+   "ok": true
+  },
+  {
+   "n": "6",
+   "answer": "Do you need a bike? Yes, I do.",
+   "ok": true
+  },
+  {
+   "n": "7",
+   "answer": "Does the rent include electricity? No, it doesn't",
+   "ok": true
+  },
+  {
+   "n": "8",
+   "answer": "Do your classmates speak English? Yes, they do.",
+   "ok": true
+  },
+  {
+   "n": "9",
+   "answer": "Does the library open on Sundays? No, it doesn't",
+   "ok": true
+  },
+  {
+   "n": "10",
+   "answer": "What time does the lecture start?",
+   "ok": true
+  },
+  {
+   "n": "11",
+   "answer": "Where do you live?",
+   "ok": true
+  },
+  {
+   "n": "12",
+   "answer": "How much does the room cost?",
+   "ok": true
+  },
+  {
+   "n": "13",
+   "answer": "Which bus do I take to the campus?",
+   "ok": true
+  },
+  {
+   "n": "14",
+   "answer": "What do you mean?",
+   "ok": true
+  },
+  {
+   "n": "15",
+   "answer": "Are you a student here?",
+   "ok": true
+  },
+  {
+   "n": "16",
+   "answer": "Does she have a key?",
+   "ok": true
+  },
+  {
+   "n": "17",
+   "answer": "Is the room furnished?",
+   "ok": true
+  },
+  {
+   "n": "18",
+   "answer": "Do you know where the city hall is?",
+   "ok": true
+  },
+  {
+   "n": "19",
+   "answer": "Are they from Brazil?",
+   "ok": true
+  },
+  {
+   "n": "20",
+   "answer": "He doesn't like coffee.",
+   "ok": true
+  },
+  {
+   "n": "21",
+   "answer": "Does she live near here?",
+   "ok": true
+  },
+  {
+   "n": "22",
+   "answer": "Why do you study AI?",
+   "ok": true
+  },
+  {
+   "n": "23",
+   "answer": "I don't have a bank account here.",
+   "ok": true
+  }
+ ]
+}
