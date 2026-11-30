@@ -1,8 +1,16 @@
-# Keep shell scripts runnable on Linux/macOS even when checked out on Windows
-*.sh   text eol=lf
-*.py   text eol=lf
+# One line-ending style everywhere (LF), on Windows and inside Docker alike.
+# Without this, Git for Windows (CRLF) and the Linux git in the container
+# disagree, and a one-line change can rewrite a whole file in a commit.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
 *.bat  text eol=crlf
 *.ps1  text eol=crlf
-*.mp3 binary
-*.pdf binary
-*.zip binary
+
+# Binary files: never convert
+*.mp3   binary
+*.pdf   binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+*.woff2 binary
