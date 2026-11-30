@@ -11,6 +11,7 @@ Checked on **2026-11-26** (HTTP 200 + exercise inputs or audio on the page).
 | Lesson | Direct link | What Juan does there |
 |---|---|---|
 | Lesson 2: Hello, I'm Anna! (checked 2026-11-27) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html | Listen to the conversation, check the transcript, and shadow the speakers |
+| Lesson 3: I'm Here! (checked 2026-11-30) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html | Video + MP3 + transcript on the page: phone numbers, a wrong number, an address |
 
 ## Explanations · learn it here first (checked 2026-11-27)
 

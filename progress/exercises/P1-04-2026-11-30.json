@@ -1,0 +1,84 @@
+{
+ "id": "P1-04",
+ "date": "2026-11-30",
+ "pct": 87,
+ "score": 13,
+ "total": 15,
+ "items": [
+  {
+   "n": "1",
+   "answer": "I am often tired after class.",
+   "ok": true
+  },
+  {
+   "n": "2",
+   "answer": "We sometimes eat Belgian waffles.",
+   "ok": true
+  },
+  {
+   "n": "3",
+   "answer": "He is never on time.",
+   "ok": true
+  },
+  {
+   "n": "4",
+   "answer": "Do you ever cook?",
+   "ok": true
+  },
+  {
+   "n": "5",
+   "answer": "My flatmates don't usually clean the kitchen.",
+   "ok": true
+  },
+  {
+   "n": "6",
+   "answer": "The train is rarely late.",
+   "ok": true
+  },
+  {
+   "n": "7",
+   "answer": "I study English every evening.",
+   "ok": true
+  },
+  {
+   "n": "8",
+   "answer": "I alway bring to class my laptop.",
+   "ok": false
+  },
+  {
+   "n": "9",
+   "answer": "We go to the supermarket twice a week.",
+   "ok": true
+  },
+  {
+   "n": "10",
+   "answer": "The professor is never late.",
+   "ok": true
+  },
+  {
+   "n": "11",
+   "answer": "How often do you call home?",
+   "ok": true
+  },
+  {
+   "n": "12",
+   "answer": "I always drink coffee in the morning.",
+   "ok": true
+  },
+  {
+   "n": "13",
+   "answer": "She is always busy.",
+   "ok": true
+  },
+  {
+   "n": "14",
+   "answer": "We have English class two times a week.",
+   "ok": false
+  },
+  {
+   "n": "15",
+   "answer": "I never go to parties.",
+   "ok": true
+  }
+ ]
+}
