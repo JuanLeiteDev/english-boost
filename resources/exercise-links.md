@@ -196,3 +196,9 @@ Use the audio on the page. The tutor can read the transcript on the same page an
 |---|---|
 | A2 Key listening | https://ceq.inspera.com/player/?assessmentRunId=539335040&context=exam |
 | B1 Preliminary listening | https://ceq.inspera.com/player/?assessmentRunId=539335544&context=exam |
+
+### ELLLO listening
+
+| Lesson | Direct link | Use |
+|---|---|---|
+| Where are you from? Dandara (checked 2026-11-30) | https://elllo.org/video/A1BEG/A1-023-DANDARA-WHERE-ARE-YOU-FROM.html | Listen, answer the quiz, and read the script. |

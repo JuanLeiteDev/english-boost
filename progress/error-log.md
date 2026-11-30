@@ -10,3 +10,4 @@ Escrito pelo `english-examiner`, pelo `speaking-coach` e pelo `daily-study-plann
 | E01 | grammar | Past simple missing in phrasal verbs: *he turn out*, *Marta come up with*, *She cames up* | *he turned out*, *Marta came up with*, *She came up* | P1-13 / P1-15, P2-17 | 4 | 2026-11-27 | 2026-11-30 | open |
 | E03 | grammar | Article with *work* in general: *go to the work*, *the work and the university* | *go to work*, *work and university* | P1-10 | 2 | 2026-11-30 | 2026-11-30 | open |
 | E02 | spelling | *ideia* (Portuguese spelling), *brake* for *break* | *idea*, *break* (a rule) | — | 2 | 2026-11-27 | 2026-11-27 | open |
+| E04 | grammar | Subject questions: *What happen if do I miss the exam?*; *How many people works in the lab?* | *What happens if I miss the exam?*; *How many people work in the lab?* | P1-05 | 2 | 2026-11-30 | 2026-11-30 | open |

@@ -17,7 +17,7 @@ A sequência segue a progressão do **British Council/EAQUALS Core Inventory** e
 | P1-02 | Present simple: affirmative · 3rd person -s/-es · /s/ /z/ /ɪz/ | A1 | 1 | 2026-11-27 | ✅ | 100% |
 | P1-03 | Present simple: negatives & questions (do/does) · short answers | A1 | 1 | 2026-11-28 | ✅ | 100% |
 | P1-04 | Adverbs of frequency · time expressions · word order | A1 | 1 | 2026-11-29 | ☑️ | 87% |
-| P1-05 | Wh- questions · subject vs object questions | A1–A2 | 1 | 2026-11-30 | ⬜ | |
+| P1-05 | Wh- questions · subject vs object questions | A1–A2 | 1 | 2026-11-30 | ☑️ | 78% |
 | P1-06 | Present continuous (now / around now) | A1 | 2 | 2026-12-02 | ⬜ | |
 | P1-07 | Present simple vs continuous · stative verbs | A2 | 2 | 2026-12-03 | ⬜ | |
 | P1-08 | Plurals · countable/uncountable · there is/there are | A1 | 2 | 2026-12-04 | ⬜ | |
