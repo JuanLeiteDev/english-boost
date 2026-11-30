@@ -1482,7 +1482,16 @@
   });
 
   /* ---------------- wiring ---------------- */
-  function autoGrow() { const i = $("#input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 180) + "px"; }
+  /* Measuring the text needs height "auto" for a moment. That shrinks the box to one line, the message
+     list grows and the browser clamps its scroll position; when the box grows back the list stays
+     clamped, so the last message slid up a line on every wrap (and the clamp's scroll event switched
+     off keepChatBottom). So: check "at the bottom" before resizing and pin it again right after. */
+  function autoGrow() {
+    const i = $("#input"), box = $("#msgs"), stick = nearBottom(box);
+    i.style.height = "auto";
+    i.style.height = Math.min(i.scrollHeight, 180) + "px";
+    if (stick) box.scrollTop = box.scrollHeight;
+  }
 
   /* When the composer grows (typing a long message, chips, the recording bar) the message list gets
      shorter from the bottom and the last message slid out of view. If the list was at the bottom
