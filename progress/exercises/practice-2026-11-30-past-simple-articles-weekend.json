@@ -1,0 +1,169 @@
+{
+ "id": "2026-11-30-past-simple-articles-weekend",
+ "date": "2026-11-30",
+ "pct": 97,
+ "score": 31,
+ "total": 32,
+ "items": [
+  {
+   "n": "1",
+   "answer": "Last Saturday my flatmate Lucas took me to Bruges by train.",
+   "ok": true
+  },
+  {
+   "n": "2",
+   "answer": "We bought a ticket at the station because the app didn't work.",
+   "ok": true
+  },
+  {
+   "n": "3",
+   "answer": "I left my wallet at home, so Lucas paid for lunch.",
+   "ok": true
+  },
+  {
+   "n": "4",
+   "answer": "We didn't take the canal tour because it was too cold.",
+   "ok": true
+  },
+  {
+   "n": "5",
+   "answer": "Lucas found out that the museum was free for students.",
+   "ok": true
+  },
+  {
+   "n": "6",
+   "answer": "Did you visit the chocolate shop on Sunday?",
+   "ok": true
+  },
+  {
+   "n": "7",
+   "answer": "My classmate Ana came up with a fun plan for the evening.",
+   "ok": true
+  },
+  {
+   "n": "8",
+   "answer": "The day turned out great, even with the rain.",
+   "ok": true
+  },
+  {
+   "n": "9",
+   "answer": "didn't go",
+   "ok": true
+  },
+  {
+   "n": "10",
+   "answer": "work",
+   "ok": true
+  },
+  {
+   "n": "11",
+   "answer": "came",
+   "ok": true
+  },
+  {
+   "n": "12",
+   "answer": "class",
+   "ok": true
+  },
+  {
+   "n": "13",
+   "answer": "Kortrijk is small, but the university there is modern.",
+   "ok": true
+  },
+  {
+   "n": "14",
+   "answer": "did you get",
+   "ok": true
+  },
+  {
+   "n": "15",
+   "answer": "Yesterday I went to the city hall to register.",
+   "ok": true
+  },
+  {
+   "n": "16",
+   "answer": "My friend didn't come to the party.",
+   "ok": true
+  },
+  {
+   "n": "17",
+   "answer": "I usually finish work at five o'clock.",
+   "ok": true
+  },
+  {
+   "n": "18",
+   "answer": "Last week the teacher explained the new AI model.",
+   "ok": true
+  },
+  {
+   "n": "19",
+   "answer": "Did you see my message this morning?",
+   "ok": true
+  },
+  {
+   "n": "20",
+   "answer": "She came up with a great idea in class.",
+   "ok": true
+  },
+  {
+   "n": "21",
+   "answer": "After university I went to the gym",
+   "ok": true
+  },
+  {
+   "n": "22",
+   "answer": "I didn't go out on Sunday.",
+   "ok": true
+  },
+  {
+   "n": "23",
+   "answer": "Did Lucas find the answer?",
+   "ok": true
+  },
+  {
+   "n": "24",
+   "answer": "Ana came up with the idea.",
+   "ok": true
+  },
+  {
+   "n": "25",
+   "answer": "At 6 p.m. my working day finished and I went back to my flat.",
+   "ok": false
+  },
+  {
+   "n": "26",
+   "answer": "12",
+   "ok": true
+  },
+  {
+   "n": "27",
+   "answer": "Lucas forgot his student card.",
+   "ok": true
+  },
+  {
+   "n": "28",
+   "answer": "only Juan",
+   "ok": true
+  },
+  {
+   "n": "29",
+   "answer": "Ana",
+   "ok": true
+  },
+  {
+   "n": "30",
+   "answer": "They study in Ghent",
+   "ok": true
+  },
+  {
+   "n": "31",
+   "answer": "tell him if he saw his scarf",
+   "ok": true
+  },
+  {
+   "n": "32",
+   "answer": "He has work and a project.",
+   "ok": true
+  }
+ ]
+}

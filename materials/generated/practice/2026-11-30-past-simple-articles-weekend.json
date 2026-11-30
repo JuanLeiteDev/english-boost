@@ -1,0 +1,29 @@
+{
+ "skills": [
+  "grammar",
+  "reading",
+  "writing"
+ ],
+ "grammar": [
+  "weak"
+ ],
+ "reading": [
+  "short"
+ ],
+ "writing": [
+  "message",
+  "email",
+  "paragraph"
+ ],
+ "topics": [
+  "surprise"
+ ],
+ "level": "level",
+ "time": "30",
+ "types": [
+  "choice",
+  "mistake",
+  "rewrite",
+  "short"
+ ]
+}
