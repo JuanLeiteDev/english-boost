@@ -732,8 +732,10 @@ def _git(*args, timeout=90, env=None):
 
 def _git_identity() -> list[str]:
     """`-c user.name=… -c user.email=…` when git has no identity (e.g. a fresh container)."""
-    name = _git("config", "user.name")[1] if _git("config", "user.name")[0] == 0 else ""
-    email = _git("config", "user.email")[1] if _git("config", "user.email")[0] == 0 else ""
+    code, name = _git("config", "user.name")
+    name = name if code == 0 else ""
+    code, email = _git("config", "user.email")
+    email = email if code == 0 else ""
     if name and email:
         return []
     if shutil.which("gh"):
@@ -749,18 +751,42 @@ def _git_identity() -> list[str]:
     return ["-c", f"user.name={name or 'English Boost'}", "-c", f"user.email={email or 'english-boost@localhost'}"]
 
 
+def _commit_index(message: str) -> tuple[int, str]:
+    """Commit what is staged without `git commit`.
+
+    `git commit` re-checks every file in the work tree, and so does `git add -A`. Under Docker
+    Desktop on Windows each file check crosses the bind mount (~4 ms a file), so that second scan
+    cost about 4 s on every save. write-tree/commit-tree only read the index (~0.2 s)."""
+    ident = _git_identity()
+    code, tree = _git("write-tree")
+    if code != 0:
+        return code, tree
+    code, parent = _git("rev-parse", "--verify", "-q", "HEAD")
+    parents = ["-p", parent] if code == 0 and parent else []
+    code, sha = _git(*ident, "commit-tree", tree, *parents, "-m", message)
+    if code != 0:
+        return code, sha
+    sha = sha.splitlines()[-1].strip()
+    return _git("update-ref", "-m", f"commit: {message}", "HEAD", sha, *parents[1:])  # old value: fails if HEAD moved meanwhile
+
+
+def _git_repo_error() -> dict | None:
+    if _git("rev-parse", "--is-inside-work-tree")[0] != 0:
+        return {"ok": False, "msg": "This folder is not a Git repository."}
+    return None
+
+
 def git_save() -> dict:
     with GIT_LOCK:
-        code, msg = _git("rev-parse", "--is-inside-work-tree")
-        if code != 0:
-            return {"ok": False, "msg": "This folder is not a Git repository."}
-        code, msg = _git("add", "-A")
+        if err := _git_repo_error():
+            return err
+        code, msg = _git("add", "-A")  # the one slow step: it checks every file in the project
         if code != 0:
             return {"ok": False, "msg": msg[-600:]}
         if _git("diff", "--cached", "--quiet")[0] == 0:
             out = ["Nothing new to save."]
         else:
-            code, msg = _git(*_git_identity(), "commit", "-m", f"study: {dt.date.today().isoformat()} (app)")
+            code, msg = _commit_index(f"study: {dt.date.today().isoformat()} (app)")
             if code != 0:
                 return {"ok": False, "msg": msg[-600:]}
             out = ["Committed."]
@@ -776,6 +802,30 @@ def git_save() -> dict:
         code, msg = _git("push") if has_upstream else _git("push", "-u", "origin", "HEAD")
         out.append("Pushed to GitHub." if code == 0 else f"Push failed: {msg[-300:]}")
         return {"ok": code == 0, "msg": " ".join(out)}
+
+
+def git_pull() -> dict:
+    """Bring in commits from GitHub (e.g. made on another computer). Local edits are kept (autostash)."""
+    with GIT_LOCK:
+        if err := _git_repo_error():
+            return err
+        if not _git("remote")[1]:
+            return {"ok": False, "msg": "No remote repository yet."}
+        if _git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")[0] != 0:
+            return {"ok": False, "msg": "This branch is not linked to GitHub yet. Use Save to GitHub first."}
+        code, msg = _git("fetch", "--quiet")
+        if code != 0:
+            return {"ok": False, "msg": f"Could not reach GitHub: {msg[-300:]}"}
+        code, behind = _git("rev-list", "--count", "HEAD..@{u}")
+        if code == 0 and behind.strip() == "0":
+            return {"ok": True, "msg": "Already up to date with GitHub.", "changed": False}
+        code, msg = _git(*_git_identity(), "pull", "--rebase", "--autostash", "--quiet", timeout=150)
+        if code != 0:
+            _git("rebase", "--abort")  # leave the folder as it was (no-op when no rebase is running)
+            return {"ok": False, "msg": f"Get from GitHub failed (your files were not changed): {msg[-300:]}"}
+        n = behind.strip() if behind.strip().isdigit() else "new"
+        rebuild_dashboard()
+        return {"ok": True, "msg": f"Got {n} change{'' if n == '1' else 's'} from GitHub.", "changed": True}
 
 
 # ---------------------------------------------------------------- chat
@@ -1371,6 +1421,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(s)
         if p == "/api/git/save":
             return self._json(git_save())
+        if p == "/api/git/pull":
+            return self._json(git_pull())
         return self._send(404, b"not found", "text/plain")
 
 

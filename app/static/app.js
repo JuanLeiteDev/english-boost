@@ -258,14 +258,14 @@
     return acts;
   }
   const DONE_ALIAS = { vocabulary: "srs", vocab: "srs", speaking: "output", writing: "output", 1: "grammar", 2: "listening", 3: "output", 4: "srs" };
-  const doneBlock = (raw) => { const k = raw.toLowerCase(); return S.state?.plan?.blocks?.find((b) => b.key === (DONE_ALIAS[k] || k)); };
+  const doneBlock = (raw, plan = S.state?.plan) => { const k = raw.toLowerCase(); return plan?.blocks?.find((b) => b.key === (DONE_ALIAS[k] || k)); };
   function markDone(raw) {
-    const p = S.state?.plan, b = doneBlock(raw);
+    const p = focusPlan(), b = doneBlock(raw, p);
     if (!b) return;
     const key = `done:${p.date}`, done = new Set(store.get(key, []));
     if (done.has(b.key)) return;
     done.add(b.key); store.set(key, [...done]);
-    toast(`${b.label} block marked as done`);
+    toast(`${b.label} block marked as done${p === S.state?.plan ? "" : ` (make-up ${fmtDate(p.date)})`}`);
     if (S.tab === "today") renderToday();
   }
   function doOpen(a) {
@@ -640,29 +640,61 @@
     if (tab === "doc" && !S.docPath) $("#panel-doc").innerHTML = emptyState("file", "No document open.");
   }
 
-  /* timer (per day, local) */
-  const tKey = () => `timer:${S.state?.today}`;
-  const timer = () => store.get(tKey(), { acc: 0, since: null });
-  const elapsed = () => { const t = timer(); return t.acc + (t.since ? Date.now() - t.since : 0); };
+  /* make-up days: a past day with no session, picked in Progress and studied next to today */
+  S.mkDays = {};  // date → /api/day payload
+  const makeups = () => { const t = S.state?.today || ""; return [...new Set(store.get("makeup", []))].filter((d) => d < t).sort(); };
+  const secOpen = (date, v) => { const o = store.get("secOpen", {}); if (v === undefined) return o[date]; o[date] = v; store.set("secOpen", o); };
+  function addMakeup(date) { store.set("makeup", [...new Set([...makeups(), date])].sort()); S.focus = date; secOpen(date, true); }
+  function dropMakeup(date) {
+    store.set("makeup", makeups().filter((d) => d !== date));
+    const o = store.get("secOpen", {}); delete o[date]; store.set("secOpen", o);
+    delete S.mkDays[date];
+    if (S.focus === date) S.focus = null;
+  }
+  // the day that [[done:…]] markers and unit scores belong to: the make-up day being worked on, else today
+  const focusPlan = () => (S.focus && makeups().includes(S.focus) && S.mkDays[S.focus]?.plan) || S.state?.plan;
+  const unitOf = (plan) => plan?.blocks?.find((b) => b.key === "grammar")?.unit;
+  function resultDate(id) {
+    const mk = makeups().filter((d) => unitOf(S.mkDays[d]?.plan) === id);
+    if (!mk.length) return S.state.today;
+    if (mk.includes(S.focus)) return S.focus;
+    return unitOf(S.state.plan) === id ? S.state.today : mk[0];
+  }
+  async function loadMakeups() {
+    const need = makeups().filter((d) => !S.mkDays[d]);
+    await Promise.all(need.map(async (d) => {
+      try { S.mkDays[d] = await api(`/api/day?date=${encodeURIComponent(d)}`); } catch { S.mkDays[d] = { date: d, plan: null }; }
+    }));
+    return need.length > 0;
+  }
+
+  /* timers (one per day, local) */
+  const tKey = (date) => `timer:${date}`;
+  const timer = (date) => store.get(tKey(date), { acc: 0, since: null });
+  const elapsed = (date) => { const t = timer(date); return t.acc + (t.since ? Date.now() - t.since : 0); };
   const RING = 2 * Math.PI * 34;
-  const targetMin = () => ((S.state?.plan?.date || "") >= "2027-01-03" ? 150 : 60);
-  function toggleTimer() {
-    const t = timer();
-    if (t.since) { t.acc += Date.now() - t.since; t.since = null; } else t.since = Date.now();
-    store.set(tKey(), t); paintTimer();
+  const targetMin = (date) => ((date || "") >= "2027-01-03" ? 150 : 60);
+  function pauseTimer(date) { const t = timer(date); if (t.since) { t.acc += Date.now() - t.since; t.since = null; store.set(tKey(date), t); } }
+  function toggleTimer(date) {
+    const t = timer(date);
+    if (t.since) { t.acc += Date.now() - t.since; t.since = null; }
+    else {  // only one clock runs at a time
+      [S.state.today, ...makeups()].filter((d) => d !== date).forEach(pauseTimer);
+      t.since = Date.now();
+      S.focus = date === S.state.today ? null : date;
+    }
+    store.set(tKey(date), t); paintTimer();
   }
   function paintTimer() {
-    const el = $("#timer");
-    if (!el) return;
-    const ms = elapsed();
-    el.textContent = fmtMs(ms);
-    const fg = $("#ring-fg");
-    if (fg) fg.style.strokeDashoffset = String(RING * (1 - Math.min(1, ms / (targetMin() * 60000))));
-    const b = $("#t-toggle");
-    if (b) {
-      const run = !!timer().since;
-      if (b.dataset.run !== String(run)) { b.dataset.run = String(run); b.innerHTML = ic(run ? "pause" : "play"); b.title = run ? "Pause" : "Start"; }
-    }
+    $$(".timer-box[data-date]").forEach((box) => {
+      const date = box.dataset.date, ms = elapsed(date), run = !!timer(date).since;
+      $(".timer", box).textContent = fmtMs(ms);
+      const fg = $(".ring .fg", box);
+      if (fg) fg.style.strokeDashoffset = String(RING * (1 - Math.min(1, ms / (+box.dataset.goal * 60000))));
+      const b = $(".t-toggle", box);
+      if (b && b.dataset.run !== String(run)) { b.dataset.run = String(run); b.innerHTML = ic(run ? "pause" : "play"); b.title = run ? "Pause" : "Start"; }
+    });
+    $$(".sec-timer[data-date]").forEach((el) => { el.textContent = fmtMs(elapsed(el.dataset.date)); el.classList.toggle("run", !!timer(el.dataset.date).since); });
   }
   setInterval(paintTimer, 1000);
   const fmtMs = (ms) => { const s = Math.floor(ms / 1000); const h = Math.floor(s / 3600); const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0"); return `${h ? h + ":" : ""}${mm}:${String(s % 60).padStart(2, "0")}`; };
@@ -671,70 +703,131 @@
     const m = String(w || "").match(/^(?:Semana|Week)\s+(\d+)\s*:?\s*(\d{4}-\d\d-\d\d)\s*→\s*(\d{4}-\d\d-\d\d)\s*·\s*(?:Tema|Theme):\s*(.+)$/);
     return m ? { week: m[1], range: `${fmtDate(m[2])} – ${fmtDate(m[3])}`, title: plain(m[4]) } : { week: "", range: "", title: plain(w) };
   }
+  const dowShort = (date) => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(new Date(`${date}T12:00:00`).getDay() + 6) % 7];
+
   function renderToday() {
-    const s = S.state, p = s?.plan, box = $("#panel-today");
-    if (!p) {
-      box.innerHTML = emptyState("calendar", `There is no plan for this week yet.<br><br><button class="btn sm" id="mk-week">Ask the tutor</button>`);
-      $("#mk-week").onclick = () => send("Please prepare next week's plan and the missing grammar units (daily-study-planner, mode 4).");
-      return;
-    }
-    const doneKey = `done:${p.date}`;
-    const done = new Set(store.get(doneKey, []));
-    const wk = weekParts(p.week);
-    const dayNo = s.plan_is_today ? s.day : (s.day || 0) + 1;
-    const progress = Math.max(0, Math.min(100, Math.round(((s.day || 0) / 69) * 100)));
-    box.innerHTML = `
-      ${s.plan_is_today ? "" : `<div class="banner">${ic("calendar", "sm")}Preview · this plan starts on ${fmtDate(p.date)}</div>`}
-      <div class="day-head">
-        <div><span class="eyebrow">Week ${esc(wk.week || s.week || 1)}${wk.range ? " · " + esc(wk.range) : ""}</span><h1>Day <em>${dayNo || 1}</em></h1><p class="theme">${esc(wk.title)}</p></div>
-        <div class="timer-box">
-          <div class="timer-txt"><span class="timer" id="timer">${fmtMs(elapsed())}</span><small>goal ${targetMin()} min</small></div>
-          <div class="ring"><svg viewBox="0 0 78 78"><circle class="bg" cx="39" cy="39" r="34"/><circle class="fg" id="ring-fg" cx="39" cy="39" r="34" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/><circle class="disc" cx="39" cy="39" r="27.5"/></svg>
-            <button id="t-toggle" aria-label="Timer"></button></div>
-        </div>
-      </div>
-      <div class="journey"><span>${s.day || 0}/69</span><div class="track"><span style="width:${progress}%"></span></div><span>01/02</span></div>
-      <div class="blocks" id="blocks"></div>
-      <div class="day-progress"><span id="done-count"></span><span>${p.blocks.reduce((a, b) => a + b.min, 0)} min plan</span></div>
-      <div class="today-foot"><button class="btn wide" id="btn-close"><span>Finish session</span>${ic("arrow", "arrow")}</button></div>`;
-    $("#t-toggle").onclick = toggleTimer;
-    $("#btn-close").onclick = openCloseDialog;
-    const counter = () => { $("#done-count").textContent = `${p.blocks.filter((b) => done.has(b.key)).length} of ${p.blocks.length} done`; };
-    p.blocks.forEach((b, i) => {
-      const isC = /\bC\d\b|diagn/i.test(b.text);
-      const el = document.createElement("div");
-      el.className = "block" + (done.has(b.key) ? " done" : "");
-      el.innerHTML = `<button class="chk" aria-label="Mark as done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
-        <span class="num">${String(i + 1).padStart(2, "0")}</span>
-        <div><h3>${esc(b.label)}<span class="min">${b.min} min</span></h3><p>${inline(b.text) || "—"}</p></div><div class="act"></div>`;
-      $(".chk", el).onclick = () => {
-        done.has(b.key) ? done.delete(b.key) : done.add(b.key);
-        store.set(doneKey, [...done]);
-        el.classList.toggle("done", done.has(b.key));
-        counter();
-      };
-      const act = $(".act", el);
-      const btn = (label, fn) => { const x = document.createElement("button"); x.className = "btn sm ghost"; x.innerHTML = `${esc(label)}${ic("arrow", "sm arrow")}`; x.onclick = fn; act.appendChild(x); };
-      const has = plain(b.text) && plain(b.text) !== "—";
-      if (b.key === "grammar" && b.unit) btn("Open", () => openUnit(b.unit));
-      else if (b.key === "grammar" && isC) btn("Start", () => { openDoc("assessments/2026-11-25-C0-diagnostico.md"); send("Let's do the C0 diagnostic."); });
-      if (b.key === "listening" && b.url) btn("Open", () => window.open(b.url, "_blank", "noopener"));
-      if (b.key === "output" && has) btn("Practise", () => {
-        if (b.kind === "writing") { const inp = $("#input"); inp.value = `I wrote today's text ("${plain(b.text)}"). Please check it (english-examiner, quick mode):\n\n`; document.body.classList.add("chat-open"); inp.focus(); autoGrow(); }
-        else send(`Let's do today's speaking: ${plain(b.text)}. Use the speaking-coach skill.`);
-      });
-      if (b.key === "srs" && has) btn("Review", () => send(`Vocabulary review for today (langtutor-vocab): ${plain(b.text)}`));
-      $("#blocks").appendChild(el);
+    const s = S.state, box = $("#panel-today");
+    if (!s) return;
+    const mk = makeups();
+    if (S.focus && !mk.includes(S.focus)) S.focus = null;
+    const todayDay = { date: s.today, plan: s.plan, today: true, dayNo: s.plan_is_today ? s.day : (s.day || 0) + 1 };
+    box.innerHTML = "";
+    if (!mk.length) { box.appendChild(buildDay(todayDay)); paintTimer(); return; }
+    if (mk.some((d) => !S.mkDays[d])) loadMakeups().then((changed) => { if (changed && S.tab === "today") renderToday(); });
+    box.appendChild(section(todayDay));
+    mk.forEach((d) => {
+      const x = S.mkDays[d];
+      box.appendChild(section({ date: d, plan: x?.plan, today: false, dayNo: x?.day, loading: !x }));
     });
-    stagger($("#blocks"));
-    counter();
     paintTimer();
   }
 
-  function openCloseDialog() {
-    const p = S.state.plan, d = $("#dlg-close"), f = $("form", d);
-    const res = store.get(`result:${S.state.today}`, null);
-    f.minutes.value = Math.max(1, Math.round(elapsed() / 60000)) || "";
+  /* one collapsible day (used when there are make-up days) */
+  function section(o) {
+    const d = document.createElement("details");
+    d.className = `day-sec ${o.today ? "is-today" : "is-mk"}`;
+    const was = secOpen(o.date);
+    d.open = was === undefined ? true : was;
+    const doneSet = new Set(o.plan ? store.get(`done:${o.plan.date}`, []) : []);
+    const n = o.plan ? o.plan.blocks.filter((b) => doneSet.has(b.key)).length : 0;
+    d.innerHTML = `<summary>${ic("chev", "sm chev")}<span class="sec-kind">${o.today ? "Today" : "Make-up"}</span>
+      <span class="sec-date">${dowShort(o.date)} ${fmtDate(o.date)}${o.dayNo ? ` · Day ${o.dayNo}` : ""}</span>
+      <span class="sec-meta">${o.plan ? `<span class="sec-count">${n}/${o.plan.blocks.length}</span>` : ""}<span class="sec-timer" data-date="${o.date}">${fmtMs(elapsed(o.date))}</span></span>
+      ${o.today ? "" : `<button type="button" class="icon sec-x" title="Remove from the list (the day stays missed)" aria-label="Remove make-up day">${ic("x", "sm")}</button>`}</summary>`;
+    $("summary", d).addEventListener("click", (e) => {
+      if (e.target.closest(".sec-x")) {
+        e.preventDefault();
+        pauseTimer(o.date); dropMakeup(o.date); renderToday();
+        toast(`Make-up of ${fmtDate(o.date)} removed`);
+        return;
+      }
+      const opening = !d.open;
+      secOpen(o.date, opening);
+      if (opening) S.focus = o.today ? null : o.date;
+    });
+    const body = o.loading ? Object.assign(document.createElement("div"), { className: "day-body", innerHTML: `<div class="sk" style="height:120px;margin-top:14px"></div>` }) : buildDay(o);
+    d.appendChild(body);
+    return d;
+  }
+
+  /* the plan of one day: heading, timer, 4 blocks, Finish session */
+  function buildDay(o) {
+    const s = S.state, p = o.plan, el = document.createElement("div");
+    el.className = "day-body";
+    if (!p) {
+      el.innerHTML = o.today ? emptyState("calendar", `There is no plan for this week yet.<br><br><button class="btn sm mk-week">Ask the tutor</button>`)
+        : emptyState("calendar", "This day has no plan.");
+      const b = $(".mk-week", el);
+      if (b) b.onclick = () => send("Please prepare next week's plan and the missing grammar units (daily-study-planner, mode 4).");
+      return el;
+    }
+    const doneKey = `done:${p.date}`;
+    const done = new Set(store.get(doneKey, []));
+    const wk = weekParts(p.week), goal = targetMin(p.date);
+    const progress = Math.max(0, Math.min(100, Math.round(((s.day || 0) / 69) * 100)));
+    const focus = () => { S.focus = o.today ? null : o.date; };
+    const pre = o.today ? "" : `(This is a make-up of ${o.date}, a day I missed.) `;
+    el.innerHTML = `
+      ${o.today && !s.plan_is_today ? `<div class="banner">${ic("calendar", "sm")}Preview · this plan starts on ${fmtDate(p.date)}</div>` : ""}
+      ${o.today ? "" : `<div class="banner makeup">${ic("reset", "sm")}Make-up day · Finish session logs it on ${fmtDate(o.date)}</div>`}
+      <div class="day-head">
+        <div><span class="eyebrow">Week ${esc(wk.week || s.week || 1)}${wk.range ? " · " + esc(wk.range) : ""}</span><h1>Day <em>${o.dayNo || 1}</em></h1><p class="theme">${esc(wk.title)}</p></div>
+        <div class="timer-box" data-date="${o.date}" data-goal="${goal}">
+          <div class="timer-txt"><span class="timer">${fmtMs(elapsed(o.date))}</span><small>goal ${goal} min</small></div>
+          <div class="ring"><svg viewBox="0 0 78 78"><circle class="bg" cx="39" cy="39" r="34"/><circle class="fg" cx="39" cy="39" r="34" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/><circle class="disc" cx="39" cy="39" r="27.5"/></svg>
+            <button class="t-toggle" type="button" aria-label="Timer"></button></div>
+        </div>
+      </div>
+      ${o.today ? `<div class="journey"><span>${s.day || 0}/69</span><div class="track"><span style="width:${progress}%"></span></div><span>01/02</span></div>` : ""}
+      <div class="blocks"></div>
+      <div class="day-progress"><span class="done-count"></span><span>${p.blocks.reduce((a, b) => a + b.min, 0)} min plan</span></div>
+      <div class="today-foot"><button class="btn wide btn-close"><span>Finish session</span>${ic("arrow", "arrow")}</button></div>`;
+    $(".t-toggle", el).onclick = () => toggleTimer(o.date);
+    $(".btn-close", el).onclick = () => openCloseDialog(o);
+    const blocks = $(".blocks", el);
+    const counter = () => {
+      const n = p.blocks.filter((b) => done.has(b.key)).length;
+      $(".done-count", el).textContent = `${n} of ${p.blocks.length} done`;
+      const sc = el.parentElement && $(".sec-count", el.parentElement);
+      if (sc) sc.textContent = `${n}/${p.blocks.length}`;
+    };
+    p.blocks.forEach((b, i) => {
+      const isC = /\bC\d\b|diagn/i.test(b.text);
+      const row = document.createElement("div");
+      row.className = "block" + (done.has(b.key) ? " done" : "");
+      row.innerHTML = `<button class="chk" aria-label="Mark as done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="num">${String(i + 1).padStart(2, "0")}</span>
+        <div><h3>${esc(b.label)}<span class="min">${b.min} min</span></h3><p>${inline(b.text) || "—"}</p></div><div class="act"></div>`;
+      $(".chk", row).onclick = () => {
+        done.has(b.key) ? done.delete(b.key) : done.add(b.key);
+        store.set(doneKey, [...done]);
+        row.classList.toggle("done", done.has(b.key));
+        counter();
+      };
+      const act = $(".act", row);
+      const btn = (label, fn) => { const x = document.createElement("button"); x.className = "btn sm ghost"; x.innerHTML = `${esc(label)}${ic("arrow", "sm arrow")}`; x.onclick = () => { focus(); fn(); }; act.appendChild(x); };
+      const has = plain(b.text) && plain(b.text) !== "—";
+      if (b.key === "grammar" && b.unit) btn("Open", () => openUnit(b.unit));
+      else if (b.key === "grammar" && isC) btn("Start", () => { openDoc("assessments/2026-11-25-C0-diagnostico.md"); send(pre + "Let's do the C0 diagnostic."); });
+      if (b.key === "listening" && b.url) btn("Open", () => window.open(b.url, "_blank", "noopener"));
+      if (b.key === "output" && has) btn("Practise", () => {
+        if (b.kind === "writing") { const inp = $("#input"); inp.value = `${pre}I wrote ${o.today ? "today's" : "the"} text ("${plain(b.text)}"). Please check it (english-examiner, quick mode):\n\n`; document.body.classList.add("chat-open"); inp.focus(); autoGrow(); }
+        else send(`${pre}Let's do ${o.today ? "today's" : "this day's"} speaking: ${plain(b.text)}. Use the speaking-coach skill.`);
+      });
+      if (b.key === "srs" && has) btn("Review", () => send(`${pre}Vocabulary review for ${o.today ? "today" : "this day"} (langtutor-vocab): ${plain(b.text)}`));
+      blocks.appendChild(row);
+    });
+    stagger(blocks);
+    setTimeout(counter);  // after the section is attached, so its summary count updates too
+    counter();
+    return el;
+  }
+
+  function openCloseDialog(o) {
+    const p = o.plan, date = o.date, d = $("#dlg-close"), f = $("form", d);
+    $(".form-head h2", d).textContent = o.today ? "Finish session" : `Finish make-up · ${fmtDate(date)}`;
+    const res = store.get(`result:${date}`, null);
+    f.minutes.value = Math.max(1, Math.round(elapsed(date) / 60000)) || "";
     f.grammar.value = res?.id || p?.blocks?.[0]?.unit || "";
     f.pct.value = res?.pct ?? "";
     f.listening.value = plain(p?.blocks?.[1]?.text || "").replace(/^—$/, "").slice(0, 60);
@@ -743,10 +836,12 @@
     d.onclose = async () => {
       if (d.returnValue !== "ok") return;
       const body = Object.fromEntries(new FormData(f));
+      if (!o.today) body.date = date;  // logged on the missed day, so Progress shows it as done
       try {
         await api("/api/session/close", body);
-        store.set(tKey(), { acc: 0, since: null });
-        toast("Session saved. Save to GitHub in Progress.", 3400);
+        store.set(tKey(date), { acc: 0, since: null });
+        if (!o.today) dropMakeup(date);
+        toast(o.today ? "Session saved. Save to GitHub in Progress." : `Make-up of ${fmtDate(date)} saved. Save to GitHub in Progress.`, 3400);
         await loadState(); renderToday();
       } catch (e) { toast(String(e.message || e), 4000, "bad"); }
     };
@@ -886,7 +981,7 @@
       const items = $$(".ex-input", doc).map((i) => ({ n: i.dataset.n, answer: i.value, ok: i.closest("li").classList.contains("right") }));
       try {
         await api("/api/unit/result", { id, pct, score: right, total, items });
-        if (!isPractice(id)) store.set(`result:${S.state.today}`, { id, pct });  // only units go into "Finish session"
+        if (!isPractice(id)) store.set(`result:${resultDate(id)}`, { id, pct });  // only units go into "Finish session"
         toast(`Saved: ${id} · ${pct}%`);
         c.textContent = "Check"; c.onclick = () => check(id);
       } catch (e) { toast(String(e.message || e), 4000, "bad"); }
@@ -1347,6 +1442,10 @@
     if (unit) btn(`${ic("book", "sm")}Open ${esc(unit)}`, "ghost", () => openUnit(unit));
     btn(`${ic("file", "sm")}Week plan`, "ghost", () => openDoc(p.file));
     if (x.today) btn(`Go to today${ic("arrow", "sm arrow")}`, "", () => openPanel("today"));
+    if (x.past && !x.sessions.length) {  // a missed day (no session at all): study it now, next to today
+      const queued = makeups().includes(date);
+      btn(`${ic("reset", "sm")}${queued ? "Open make-up" : "Make up this day"}`, "", () => { S.mkDays[date] = x; addMakeup(date); openPanel("today"); });
+    }
   }
 
   /* ---------------- settings / git ---------------- */
@@ -1368,12 +1467,19 @@
       catch (e) { toast(String(e.message || e), 4000, "bad"); }
     };
   }
-  async function gitSave() {
-    const b = $("#btn-git");
-    b.disabled = true; b.innerHTML = `<span class="spinner"></span><span>Saving</span>`;
-    try { const r = await api("/api/git/save", {}); toast(r.msg, 4200, r.ok ? "ok" : "bad"); } catch (e) { toast(String(e.message || e), 4200, "bad"); }
-    b.disabled = false; b.innerHTML = `${ic("cloud", "sm")}<span>Save to GitHub</span>`;
+  async function gitRun(id, busy, path, after) {
+    const b = $(id), both = $$(".git-btns button"), idle = b.innerHTML;
+    both.forEach((x) => (x.disabled = true)); b.innerHTML = `<span class="spinner"></span><span>${busy}</span>`;
+    try { const r = await api(path, {}); toast(r.msg, 4200, r.ok ? "ok" : "bad"); if (after) await after(r); } catch (e) { toast(String(e.message || e), 4200, "bad"); }
+    both.forEach((x) => (x.disabled = false)); b.innerHTML = idle;
   }
+  const gitSave = () => gitRun("#btn-git", "Saving", "/api/git/save");
+  const gitPull = () => gitRun("#btn-pull", "Getting", "/api/git/pull", async (r) => {
+    if (!r.changed) return;
+    S.mkDays = {};
+    await loadState();
+    route();  // re-draw the open page with the new files
+  });
 
   /* ---------------- wiring ---------------- */
   function autoGrow() { const i = $("#input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 180) + "px"; }
@@ -1406,6 +1512,7 @@
     $("#btn-settings").onclick = openSettings;
     $("#btn-theme").onclick = toggleTheme;
     $("#btn-git").onclick = gitSave;
+    $("#btn-pull").onclick = gitPull;
     $("#dlg-day").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });  // click outside closes
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("chat-open") && !document.querySelector("dialog[open]")) document.body.classList.remove("chat-open"); });
     window.addEventListener("focus", () => { if (!S.running) loadState().catch(() => {}); });  // e.g. back from logging in to Claude/Codex

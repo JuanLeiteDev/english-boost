@@ -31,6 +31,8 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M12 13v8M8 17l4-4 4 4"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></symbol>
+  <symbol id="i-cloud-down" viewBox="0 0 24 24"><path d="M12 13v8M8 17l4 4 4-4"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
@@ -104,7 +106,10 @@
   <section class="view page" id="view-progress">
     <div class="page-head">
       <div><span class="eyebrow">Until 01 Feb 2027</span><h1>Progress</h1><p id="p-sub"></p></div>
-      <button class="btn ghost" id="btn-git"><svg class="i sm"><use href="#i-cloud"/></svg><span>Save to GitHub</span></button>
+      <div class="git-btns">
+        <button class="btn ghost" id="btn-pull" title="Get the newest files from GitHub (e.g. work saved on another computer)"><svg class="i sm"><use href="#i-cloud-down"/></svg><span>Get from GitHub</span></button>
+        <button class="btn ghost" id="btn-git" title="Commit your work and send it to GitHub"><svg class="i sm"><use href="#i-cloud"/></svg><span>Save to GitHub</span></button>
+      </div>
     </div>
     <div id="progress"></div>
   </section>
