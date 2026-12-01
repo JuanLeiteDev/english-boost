@@ -1,0 +1,22 @@
+{
+ "skills": [
+  "listening",
+  "speaking"
+ ],
+ "listening": [
+  "dialogue",
+  "lecture",
+  "podcast"
+ ],
+ "accent": "american",
+ "speaking": [
+  "opinion",
+  "presentation",
+  "shadowing"
+ ],
+ "topics": [
+  "surprise"
+ ],
+ "level": "challenge",
+ "time": "20"
+}

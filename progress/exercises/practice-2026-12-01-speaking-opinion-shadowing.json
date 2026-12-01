@@ -1,0 +1,74 @@
+{
+ "id": "2026-12-01-speaking-opinion-shadowing",
+ "date": "2026-12-01",
+ "pct": 85,
+ "score": 11,
+ "total": 13,
+ "items": [
+  {
+   "n": "1",
+   "answer": "The center should be closed to cars",
+   "ok": true
+  },
+  {
+   "n": "2",
+   "answer": "Because she wants to know how her grandmother goes shopping",
+   "ok": true
+  },
+  {
+   "n": "3",
+   "answer": "Cars only on Saturdays, or buses",
+   "ok": true
+  },
+  {
+   "n": "4",
+   "answer": "No cars after ten in the morning",
+   "ok": true
+  },
+  {
+   "n": "5",
+   "answer": "I don't agree at all.",
+   "ok": true
+  },
+  {
+   "n": "6",
+   "answer": "I have doubts",
+   "ok": true
+  },
+  {
+   "n": "7",
+   "answer": "because",
+   "ok": true
+  },
+  {
+   "n": "8",
+   "answer": "I agree with you about bikes",
+   "ok": true
+  },
+  {
+   "n": "9",
+   "answer": "I think the train is cheaper",
+   "ok": true
+  },
+  {
+   "n": "10",
+   "answer": "o-PIN-ion",
+   "ok": true
+  },
+  {
+   "n": "11",
+   "answer": "It shows a change of idea",
+   "ok": true
+  },
+  {
+   "n": "12",
+   "answer": "/kæn/, strong",
+   "ok": false
+  },
+  {
+   "n": "13",
+   "answer": "It goes down ↘",
+   "ok": false
+  }
+ ]
+}
