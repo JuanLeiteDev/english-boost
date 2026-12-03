@@ -13,3 +13,5 @@ Uma linha por sessão, escrita pelo `daily-study-planner` (modo "fechar sessão"
 | 2026-11-29 | 63 | P1-04 | 87% | VOA lesson 3 + shadowing | speaking | 8 |  |
 | 2026-11-30 | 36 | P1-05 | 78% | ELLLO: one short interview (non-native speaker) | speaking | 8 |  |
 | 2026-12-01 | 60 | P1-01 | 95% | Replay one VOA lesson without the transcript | speaking | 8 |  |
+| 2026-12-03 | 24 | P1-06 | 100% | ESL Lab Daily schedule + 3 min shadowing | speaking | 8 |  |
+| 2026-12-02 | 38 |  | 97% |  | speaking | 8 |  |

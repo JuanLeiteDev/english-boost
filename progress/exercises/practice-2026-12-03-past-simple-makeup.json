@@ -1,0 +1,194 @@
+{
+ "id": "2026-12-03-past-simple-makeup",
+ "date": "2026-12-03",
+ "pct": 97,
+ "score": 36,
+ "total": 37,
+ "items": [
+  {
+   "n": "1",
+   "answer": "Last friday my flatmate lost his keys on the tram, so we waited outside for an hour.",
+   "ok": true
+  },
+  {
+   "n": "2",
+   "answer": "I didn't understand the instructions, so I did the wrong exercise.",
+   "ok": true
+  },
+  {
+   "n": "3",
+   "answer": "Did you pay for the tickets online, or at the station?",
+   "ok": true
+  },
+  {
+   "n": "4",
+   "answer": "At 2 a.m. we came up with a great idea for the project, and then we went to bed.",
+   "ok": true
+  },
+  {
+   "n": "5",
+   "answer": "She didn't go to Bruges last weekend because it rained all day.",
+   "ok": true
+  },
+  {
+   "n": "6",
+   "answer": "He left the party at midnight and took a taxi home.",
+   "ok": true
+  },
+  {
+   "n": "7",
+   "answer": "forgot",
+   "ok": true
+  },
+  {
+   "n": "8",
+   "answer": "Did you go to the lecture?",
+   "ok": true
+  },
+  {
+   "n": "9",
+   "answer": "She wasn't happy because she didn't pass the exam.",
+   "ok": true
+  },
+  {
+   "n": "10",
+   "answer": "did happen",
+   "ok": false
+  },
+  {
+   "n": "11",
+   "answer": "give up",
+   "ok": true
+  },
+  {
+   "n": "12",
+   "answer": "studied",
+   "ok": true
+  },
+  {
+   "n": "13",
+   "answer": "Yesterday I didn't go to class because I was sick.",
+   "ok": true
+  },
+  {
+   "n": "14",
+   "answer": "We found a cheap flat near the station last month.",
+   "ok": true
+  },
+  {
+   "n": "15",
+   "answer": "Did your sister come to the party on Saturday?",
+   "ok": true
+  },
+  {
+   "n": "16",
+   "answer": "The team was very happy because the project turned out well.",
+   "ok": true
+  },
+  {
+   "n": "17",
+   "answer": "Where did you buy your laptop?",
+   "ok": true
+  },
+  {
+   "n": "18",
+   "answer": "Who wrote this email?",
+   "ok": true
+  },
+  {
+   "n": "19",
+   "answer": "We found out that the lab was closed on Monday only when we arrived.",
+   "ok": true
+  },
+  {
+   "n": "20",
+   "answer": "Nobody came up with a better plan, so we used Marta's idea.",
+   "ok": true
+  },
+  {
+   "n": "21",
+   "answer": "I was nervous about the oral exam, but it turned out to be easy.",
+   "ok": true
+  },
+  {
+   "n": "22",
+   "answer": "He tried three times to fix the bug, then he gave up and asked for help.",
+   "ok": true
+  },
+  {
+   "n": "23",
+   "answer": "Where did Tom buy his laptop?",
+   "ok": true
+  },
+  {
+   "n": "24",
+   "answer": "We didn't see the teacher after class.",
+   "ok": true
+  },
+  {
+   "n": "25",
+   "answer": "Who left a bag in the lab?",
+   "ok": true
+  },
+  {
+   "n": "26",
+   "answer": "I didn't understand the lecture yesterday because it was too fast",
+   "ok": true
+  },
+  {
+   "n": "27",
+   "answer": "12:00",
+   "ok": true
+  },
+  {
+   "n": "28",
+   "answer": "Because there was a very long line",
+   "ok": true
+  },
+  {
+   "n": "29",
+   "answer": "Because Pedro forgot his wallet",
+   "ok": true
+  },
+  {
+   "n": "30",
+   "answer": "In the park",
+   "ok": true
+  },
+  {
+   "n": "31",
+   "answer": "in his jacket",
+   "ok": true
+  },
+  {
+   "n": "32",
+   "answer": "midnight",
+   "ok": true
+  },
+  {
+   "n": "33",
+   "answer": "It had problems, but he enjoyed parts of it.",
+   "ok": true
+  },
+  {
+   "n": "34",
+   "answer": "Because the bus driver lost control of the bus",
+   "ok": true
+  },
+  {
+   "n": "35",
+   "answer": "on a farm in Texas",
+   "ok": true
+  },
+  {
+   "n": "36",
+   "answer": "Because they discovered oil on the porperty.",
+   "ok": true
+  },
+  {
+   "n": "37",
+   "answer": "Las Vegas",
+   "ok": true
+  }
+ ]
+}

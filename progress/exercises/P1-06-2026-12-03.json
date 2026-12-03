@@ -1,0 +1,114 @@
+{
+ "id": "P1-06",
+ "date": "2026-12-03",
+ "pct": 100,
+ "score": 21,
+ "total": 21,
+ "items": [
+  {
+   "n": "1",
+   "answer": "running",
+   "ok": true
+  },
+  {
+   "n": "2",
+   "answer": "writing",
+   "ok": true
+  },
+  {
+   "n": "3",
+   "answer": "studying",
+   "ok": true
+  },
+  {
+   "n": "4",
+   "answer": "sitting",
+   "ok": true
+  },
+  {
+   "n": "5",
+   "answer": "having",
+   "ok": true
+  },
+  {
+   "n": "6",
+   "answer": "making",
+   "ok": true
+  },
+  {
+   "n": "7",
+   "answer": "stopping",
+   "ok": true
+  },
+  {
+   "n": "8",
+   "answer": "using",
+   "ok": true
+  },
+  {
+   "n": "9",
+   "answer": "Right now I am sitting in the library",
+   "ok": true
+  },
+  {
+   "n": "10",
+   "answer": "Marta isn't working today",
+   "ok": true
+  },
+  {
+   "n": "11",
+   "answer": "Are you listening to me?",
+   "ok": true
+  },
+  {
+   "n": "12",
+   "answer": "The model is training now. It takes two hours.",
+   "ok": true
+  },
+  {
+   "n": "13",
+   "answer": "Why are they waiting outside?",
+   "ok": true
+  },
+  {
+   "n": "14",
+   "answer": "We aren't using the lab this week.",
+   "ok": true
+  },
+  {
+   "n": "15",
+   "answer": "My flatmate is cooking dinner at the moment.",
+   "ok": true
+  },
+  {
+   "n": "16",
+   "answer": "What are you studying these days?",
+   "ok": true
+  },
+  {
+   "n": "17",
+   "answer": "I am working in the library now.",
+   "ok": true
+  },
+  {
+   "n": "18",
+   "answer": "She isn't studying today.",
+   "ok": true
+  },
+  {
+   "n": "19",
+   "answer": "What are you doing?",
+   "ok": true
+  },
+  {
+   "n": "20",
+   "answer": "They are sitting outside the classroom.",
+   "ok": true
+  },
+  {
+   "n": "21",
+   "answer": "Is he watching a video?",
+   "ok": true
+  }
+ ]
+}
